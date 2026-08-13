@@ -1,0 +1,86 @@
+"""
+Alembic Environment Configuration for LIMS Core
+"""
+from logging.config import fileConfig
+from typing import Any
+
+from sqlalchemy import engine_from_config, pool
+from sqlalchemy.engine import Connection
+
+from alembic import context
+
+# Import database configuration
+from app.config.settings import settings
+from app.database.connection import db_manager
+
+# Import base model for autogenerate support
+# This will be populated when models are created
+# from app.models.base import Base
+
+# this is the Alembic Config object
+config = context.config
+
+# Override sqlalchemy.url with the one from settings
+config.set_main_option("sqlalchemy.url", settings.database.url)
+
+# Interpret the config file for Python logging
+if config.config_file_name is not None:
+    fileConfig(config.config_file_name)
+
+# Add your model's MetaData object here for 'autogenerate' support
+target_metadata = None  # Will be set when models are created
+
+
+def run_migrations_offline() -> None:
+    """Run migrations in 'offline' mode.
+
+    This configures the context with just a URL
+    and not an Engine, though an Engine is acceptable
+    here as well.  By skipping the Engine creation
+    we don't even need a DBAPI to be available.
+
+    Calls to context.execute() here emit the given string to the
+    script output.
+    """
+    url = config.get_main_option("sqlalchemy.url")
+    context.configure(
+        url=url,
+        target_metadata=target_metadata,
+        literal_binds=True,
+        dialect_opts={"paramstyle": "named"},
+        compare_type=True,
+        compare_server_default=True,
+    )
+
+    with context.begin_transaction():
+        context.run_migrations()
+
+
+def run_migrations_online() -> None:
+    """Run migrations in 'online' mode.
+
+    In this scenario we need to create an Engine
+    and associate a connection with the context.
+    """
+    # Initialize database manager if not already done
+    if db_manager._engine is None:
+        db_manager.initialize()
+    
+    connectable: Connection = db_manager.engine
+
+    with connectable.connect() as connection:
+        context.configure(
+            connection=connection,
+            target_metadata=target_metadata,
+            compare_type=True,
+            compare_server_default=True,
+        )
+
+        with context.begin_transaction():
+            context.run_migrations()
+
+
+if context.is_offline_mode():
+    run_migrations_offline()
+else:
+    run_migrations_online()

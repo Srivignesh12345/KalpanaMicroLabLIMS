@@ -1,0 +1,44 @@
+# LIMS Core - Kalpana Micro Lab LIMS
+# Python 3.12+ Dependencies
+
+# GUI Framework
+PySide6>=6.6.0
+
+# Database
+SQLAlchemy>=2.0.0
+psycopg2-binary>=2.9.0
+alembic>=1.12.0
+
+# Configuration & Environment
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Logging
+structlog>=24.0.0
+
+# PDF Generation
+reportlab>=4.0.0
+weasyprint>=60.0
+
+# QR/Barcode
+qrcode>=7.4.0
+python-barcode>=0.15.0
+
+# Utilities
+python-dateutil>=2.8.0
+pytz>=2023.3
+
+# Testing
+pytest>=7.4.0
+pytest-qt>=4.2.0
+pytest-cov>=4.1.0
+pytest-asyncio>=0.21.0
+
+# Code Quality
+black>=23.0.0
+ruff>=0.1.0
+mypy>=1.5.0
+
+# Windows Packaging
+pyinstaller>=6.0.0
